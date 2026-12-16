@@ -1,7 +1,8 @@
-# Notebooks: store them in the standard Jupyter layout (Deepnote exports them as one long line,
-# so every change would show up as a diff of the whole file), and show only the code and text
-# of the cells in git diffs (also for old commits; use --no-textconv to see the raw file).
+# Notebooks: on `git add`, strip Deepnote's cells and metadata (tools/strip_deepnote.py; outputs
+# are kept) and store them in the standard Jupyter layout, and show only the code and text of the
+# cells in git diffs (also for old commits; use --no-textconv to see the raw file).
 # One-time setup in each clone:
-#   git config filter.nbformat.clean "python3 -c 'import sys, nbformat; nbformat.write(nbformat.read(sys.stdin, as_version=4), sys.stdout)'"
+#   git config filter.nbformat.clean "python3 tools/strip_deepnote.py %f"
+#   git config filter.nbformat.required true
 #   git config diff.ipynb.textconv "python3 -c \"import sys, nbformat; [print('# ===== cell %d (%s) =====' % (i, c.cell_type), c.source, sep='\\\\n') for i, c in enumerate(nbformat.read(sys.argv[1], as_version=4).cells)]\""
 *.ipynb filter=nbformat diff=ipynb
